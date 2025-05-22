@@ -62,4 +62,15 @@
     </footer>
 </body>
 
-</html>
+</html><!-- Logs -->
+<div class="logs">
+    <h2>Logs</h2>
+    <ul id="logs">
+        @foreach ($logs as $log)
+            <li>
+                {{ $log->message }}
+                <span style="color: gray; margin-right: 15px;">Created at: {{ $log->created_at }}</span>
+            </li>
+        @endforeach
+    </ul>
+</div>

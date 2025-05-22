@@ -58,6 +58,32 @@ class FeatureTodoTest extends TestCase
         $storeData->assertRedirect(route('dashboard'));
     }
 
+    public function testStoreDataActivityWithDescription()
+    {
+        // 1. Cek url yang diakses
+        $response = $this->get(route('dashboard'));
+        $response->assertStatus(Response::HTTP_OK);
+        $response->assertSee('Enter an activity');
+
+        // 2. User mengirim data ke server
+        $data = [
+            'item' => 'Testing With Description|tag1|Ini adalah deskripsi',
+        ];
+        $storeData = $this->post(route('item.store'), $data);
+
+        // 3. Apakah data berhasil ditambahkan
+        $storeData->assertStatus(Response::HTTP_FOUND);
+        $this->assertDatabaseHas('tasks', [
+            'name' => 'Testing With Description',
+            'description' => 'Ini adalah deskripsi',
+        ]);
+        $this->assertDatabaseHas('tags', [
+            'tag_name' => 'tag1',
+        ]);
+
+        // 4. Redirect ke halaman dashboard
+        $storeData->assertRedirect(route('dashboard'));
+    }
 
     public function testDeleteDataActivity()
     {

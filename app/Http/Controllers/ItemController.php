@@ -18,6 +18,7 @@ class ItemController extends Controller
 
         $task = new Task();
         $task->name = $mapping['taskName'];
+        $task->description = $mapping['description']; // Tambahkan deskripsi
         $task->save();
 
         $tags = explode(',', $mapping['tagString']);
@@ -48,11 +49,13 @@ class ItemController extends Controller
     {
         $parts = explode('|', $raw);
         $taskName = trim($parts[0]);
-        $tagString = isset($parts[1]) ? trim($parts[1]) : '';
+        $tagString = $parts[1] ?? '';
+        $description = $parts[2] ?? ''; // Deskripsi di bagian ketiga (opsional)
 
         return [
             'taskName' => $taskName,
-            'tagString' => $tagString,
+            'tagString' => trim($tagString),
+            'description' => trim($description),
         ];
     }
 }

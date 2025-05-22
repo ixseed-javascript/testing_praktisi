@@ -68,4 +68,27 @@ class CalculatorHelperTest extends TestCase
             [10, 5, 15],
         ];
     }
+
+    public function testMultiplyWithZero()
+    {
+        // 0 dikali bilangan positif
+        $result1 = CalculatorHelper::perkalian(0, 100);
+        $this->assertEquals(0, $result1, "0 * 100 harusnya 0");
+
+        // bilangan positif dikali 0
+        $result2 = CalculatorHelper::perkalian(100, 0);
+        $this->assertEquals(0, $result2, "100 * 0 harusnya 0");
+
+        // 0 dikali bilangan negatif
+        $result3 = CalculatorHelper::perkalian(0, -50);
+        $this->assertEquals(0, $result3, "0 * -50 harusnya 0");
+
+        // bilangan negatif dikali 0
+        $result4 = CalculatorHelper::perkalian(-50, 0);
+        $this->assertEquals(0, $result4, "-50 * 0 harusnya 0");
+
+        // 0 dikali 0
+        $result5 = CalculatorHelper::perkalian(0, 0);
+        $this->assertEquals(0, $result5, "0 * 0 harusnya 0");
+    }
 }
